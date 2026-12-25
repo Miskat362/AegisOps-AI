@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Environment
+.env
+
+# Runtime data
+backend/data/aegis_ops.db*
+backend/data/qdrant_db/
+
+# Frontend
+node_modules/
+dist/
+
+# OS / editors
+.DS_Store
