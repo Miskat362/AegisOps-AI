@@ -15,6 +15,7 @@ Phase 2 (later): commercialization with extra features and polish.
 - Task 3: DeshMart SOP corpus (7 policy codes), code/number-preserving BM25 tokenizer, Hybrid RAG retriever (FastEmbed `bge-small-en-v1.5` + local Qdrant + BM25 + weighted RRF) (`2 passed`; full offline suite `7 passed`)
 - Task 4: AsyncGroq FinOps client (`openai/gpt-oss-120b`, JSON mode, bounded retries) + specialist agents (`SupervisorAgent`, `PolicyAgent`, `FraudAgent`, `ExecutionAgent`) with prompt isolation, citation validation, deterministic fraud/window overrides, and idempotent order/outbox execution (`6 passed`; full offline suite `13 passed`). Live Groq smoke verified: ORD-1001 auto-refunded with 2 notifications, ORD-1002 paused for HITL (`tokens=4234`, `cost=$0.001425`)
 - Task 5: async DAG orchestrator (`Supervisor → Policy → Fraud → Gatekeeper → Execution`), per-ticket SSE event bus, sequential audit log steps, CAS HITL resume in SQLite, safe failed-state rollback, and out-of-band mutation guard (`5 passed`; full offline suite `18 passed`)
+- Early live 10-scenario orchestrator eval (real Groq `openai/gpt-oss-120b` + Hybrid RAG, temp SQLite DB): **10/10 passed** — auto refund, HITL approve/reject, 5,000/5,001 threshold, expired windows, reschedule, both prompt-injection cases, missing order, double-refund guard
 
 ## Modified Files & Architecture Notes
 - `backend/pyproject.toml`, `backend/app/config.py`: Python 3.12 project settings and env-driven configuration
