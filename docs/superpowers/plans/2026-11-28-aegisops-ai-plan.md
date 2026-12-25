@@ -1,22 +1,22 @@
 # AegisOps AI Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** Follow `.agents/skills/incremental-implementation/SKILL.md` and `.agents/skills/test-driven-development/SKILL.md` task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build AegisOps AI ("DeshMart Operations"), a local-first multi-agent customer operations and policy resolution platform with Hybrid RAG, deterministic guardrails, stateful HITL pause/resume, SSE live traces, FinOps telemetry, a 3-view React UI, and an adversarial evaluation suite.
 
 **Architecture:** A typed Python async DAG orchestrator (`Supervisor` → `Policy` → `Fraud` → `Gatekeeper` → `Execution`) checkpoints versioned Pydantic `AgentState` JSON into SQLite (`aegis_ops.db`) and streams typed trace events over FastAPI SSE. Hybrid RAG fuses ONNX FastEmbed (`BAAI/bge-small-en-v1.5`) in local persistent Qdrant with code-preserving `BM25Okapi` via weighted RRF (`0.45 * dense + 0.55 * sparse`), while pure Python validators own all financials, time windows, fraud scoring, and HITL compare-and-swap transitions.
 
-**Tech Stack:** Python 3.12 (managed via `/home/miskat/.local/bin/uv`), FastAPI, Pydantic v2, SQLite (WAL), `qdrant-client`, `fastembed`, `rank-bm25`, `groq` (`AsyncGroq`), `pytest`, `pytest-asyncio`, React 19 + Vite + TypeScript + Tailwind CSS + `lucide-react` (strictly via `/home/miskat/.local/bin/pnpm`).
+**Tech Stack:** Python 3.12 (managed via `uv`), FastAPI, Pydantic v2, SQLite (WAL), `qdrant-client`, `fastembed`, `rank-bm25`, `groq` (`AsyncGroq`), `pytest`, `pytest-asyncio`, React 19 + Vite + TypeScript + Tailwind CSS + `lucide-react` (strictly via `pnpm`).
 
-**Spec:** [docs/superpowers/specs/2026-11-28-aegisops-ai-design.md](file:///home/miskat/Development/Projects/AegisOps-AI/docs/superpowers/specs/2026-11-28-aegisops-ai-design.md)
+**Spec:** [docs/superpowers/specs/2026-11-28-aegisops-ai-design.md](../specs/2026-11-28-aegisops-ai-design.md)
 
 ## Global Constraints
 
 - Hardware budget: 4GB RAM Linux environment; zero PyTorch or CUDA dependencies anywhere in `pyproject.toml`.
-- Backend runtime: Python 3.10+ (use Python 3.12 venv via `/home/miskat/.local/bin/uv venv --python 3.12` for ONNX/FastEmbed compatibility), FastAPI, Pydantic v2, `sqlite3` (WAL mode + `PRAGMA foreign_keys = ON`).
+- Backend runtime: Python 3.12 (use Python 3.12 venv via `uv venv --python 3.12` for ONNX/FastEmbed compatibility), FastAPI, Pydantic v2, `sqlite3` (WAL mode + `PRAGMA foreign_keys = ON`).
 - LLM model: `AsyncGroq` calling `openai/gpt-oss-120b` with structured JSON outputs.
 - Dense embeddings: `fastembed.TextEmbedding("BAAI/bge-small-en-v1.5")` stored in local persistent Qdrant (`backend/data/qdrant_db`).
-- Frontend package manager: strictly `/home/miskat/.local/bin/pnpm` (React + Vite + TypeScript + Tailwind CSS + Lucide Icons).
+- Frontend package manager: strictly `pnpm` (React + Vite + TypeScript + Tailwind CSS + Lucide Icons).
 - Auto-execution threshold: `amount_bdt <= 5000` AND `fraud_risk_score < 60` AND `policy_eligible == True` AND `not borderline` AND `not injection_detected`.
 - Single-operator local demo mode (no auth/RBAC gate blocking Views 1–3).
 
@@ -56,7 +56,7 @@
 
 Run:
 ```bash
-cd backend && /home/miskat/.local/bin/uv venv --python 3.12 .venv && /home/miskat/.local/bin/uv pip install --python .venv/bin/python -e ".[dev]"
+cd backend && uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev]"
 ```
 Expected: Virtualenv created and dependencies installed without `torch`.
 
@@ -519,11 +519,11 @@ git commit -m "feat: add FastAPI REST and SSE trace endpoints"
 
 **Interfaces:**
 - Consumes: All REST + SSE endpoints from Task 6 (proxied `/api` → `http://127.0.0.1:8000` in `vite.config.ts`)
-- Produces: Complete 3-view single-page app built cleanly with `/home/miskat/.local/bin/pnpm`.
+- Produces: Complete 3-view single-page app built cleanly with `pnpm`.
 
 - [ ] **Step 1: Scaffold Vite + React + TypeScript + Tailwind v4 + `lucide-react` using `pnpm`**
 
-Create `frontend/package.json`, `vite.config.ts` (with `/api` proxy to `127.0.0.1:8000`), `tsconfig.json`, `index.html`, `src/index.css` and install packages with `/home/miskat/.local/bin/pnpm install`.
+Create `frontend/package.json`, `vite.config.ts` (with `/api` proxy to `127.0.0.1:8000`), `tsconfig.json`, `index.html`, `src/index.css` and install packages with `pnpm install`.
 
 - [ ] **Step 2: Implement TypeScript types (`src/types/aegis.ts`) and API + EventSource client (`src/api/client.ts`)**
 
@@ -547,7 +547,7 @@ Types match Backend Pydantic `AgentState`, `AuditLog`, `OutboxNotification`, `Hi
 
 Run:
 ```bash
-cd frontend && /home/miskat/.local/bin/pnpm exec tsc --noEmit && /home/miskat/.local/bin/pnpm build
+cd frontend && pnpm exec tsc --noEmit && pnpm build
 ```
 Expected: Exit code `0`, `dist/` bundle generated with zero TypeScript errors.
 

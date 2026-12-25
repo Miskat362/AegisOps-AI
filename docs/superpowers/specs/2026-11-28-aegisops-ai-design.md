@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28  
 **Domain:** DeshMart Operations (Bangladeshi E-Commerce Customer Support & Policy Resolution)  
-**Target Environment:** 4GB RAM Linux, Python 3.10+, FastAPI, SQLite, Qdrant (local persistent), ONNX FastEmbed, AsyncGroq (`openai/gpt-oss-120b`), React + Vite + TypeScript + Tailwind CSS (`pnpm`).
+**Target Environment:** 4GB RAM Linux, Python 3.12 (uv-managed), FastAPI, SQLite, Qdrant (local persistent), ONNX FastEmbed, AsyncGroq (`openai/gpt-oss-120b`), React + Vite + TypeScript + Tailwind CSS (`pnpm`).
 
 ---
 
