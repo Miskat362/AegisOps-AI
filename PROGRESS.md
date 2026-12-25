@@ -1,7 +1,7 @@
 # Progress
 
 ## Current Project Phase
-Phase 1: Local-first implementation in progress (Tasks 1–3 complete; Task 4 pending discussion).
+Phase 1: Local-first implementation in progress (Tasks 1–4 complete; Task 5 pending discussion).
 Phase 1 goal: portfolio / GitHub / resume showcase; live deployment deferred until the local build is complete.
 Phase 2 (later): commercialization with extra features and polish.
 
@@ -13,15 +13,17 @@ Phase 2 (later): commercialization with extra features and polish.
 - Task 1: backend scaffolding, settings, SQLite schema (WAL + FK), and DeshMart seed/reset layer (`2 passed`)
 - Task 2: typed `AgentState` models + deterministic guardrails (fraud, gatekeeper, window/status overrides, injection heuristic) (`3 passed`)
 - Task 3: DeshMart SOP corpus (7 policy codes), code/number-preserving BM25 tokenizer, Hybrid RAG retriever (FastEmbed `bge-small-en-v1.5` + local Qdrant + BM25 + weighted RRF) (`2 passed`; full offline suite `7 passed`)
+- Task 4: AsyncGroq FinOps client (`openai/gpt-oss-120b`, JSON mode, bounded retries) + specialist agents (`SupervisorAgent`, `PolicyAgent`, `FraudAgent`, `ExecutionAgent`) with prompt isolation, citation validation, deterministic fraud/window overrides, and idempotent order/outbox execution (`6 passed`; full offline suite `13 passed`)
 
 ## Modified Files & Architecture Notes
 - `backend/pyproject.toml`, `backend/app/config.py`: Python 3.12 project settings and env-driven configuration
 - `backend/app/db/`: SQLite connection/schema helpers and idempotent DeshMart demo seed/reset
 - `backend/app/engine/state.py`: versioned Pydantic `AgentState` + `TicketStatus` models
 - `backend/app/engine/guardrails.py`: pure Python prompt-injection heuristic, policy validation, fraud score, gatekeeper routing
-- `backend/tests/test_db_seed.py`, `backend/tests/test_guardrails.py`, `backend/tests/test_rag.py`: Task 1–3 tests (7 passing)
+- `backend/tests/test_db_seed.py`, `backend/tests/test_guardrails.py`, `backend/tests/test_rag.py`, `backend/tests/test_agents.py`: Task 1–4 tests (13 passing)
 - `backend/data/policies/*.md`: structured DeshMart SOP corpus (7 policy blocks across 6 files)
 - `backend/app/rag/`: tokenizer, frontmatter corpus loader, and Qdrant + BM25 + RRF hybrid retriever
+- `backend/app/agents/`: Groq FinOps LLM client and Supervisor / Policy / Fraud / Execution specialist agents
 - `AGENTS.md`: skill router corrected to match `.agents/skills/`
 - `TECH_STACK.md`: full stack, constraints, and Phase 1 / Phase 2 goals recorded
 - `PROGRESS.md`: current state and next steps
@@ -34,6 +36,6 @@ Phase 2 (later): commercialization with extra features and polish.
 - Bangla/Banglish customer message support is unspecified; corpus and embedding model are English-centric
 
 ## Next Immediate Steps
-- Review Task 3 output with user before Task 4 (AsyncGroq FinOps client + specialist agents)
+- Review Task 4 output with user before Task 5 (typed DAG orchestrator, SSE event bus, CAS HITL pause/resume)
 - Continue remaining tasks one step at a time with discussion between tasks
 - Plan free-tier live deployment after local completion
