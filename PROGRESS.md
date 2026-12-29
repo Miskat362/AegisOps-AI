@@ -1,7 +1,7 @@
 # Progress
 
 ## Current Project Phase
-Phase 1: Local-first implementation in progress (Tasks 1–6 complete; Task 7 pending discussion).
+Phase 1: Local-first implementation in progress (Tasks 1–7 complete; Task 8 next).
 Phase 1 goal: portfolio / GitHub / resume showcase; live deployment deferred until the local build is complete.
 Phase 2 (later): commercialization with extra features and polish.
 
@@ -17,6 +17,7 @@ Phase 2 (later): commercialization with extra features and polish.
 - Task 5: async DAG orchestrator (`Supervisor → Policy → Fraud → Gatekeeper → Execution`), per-ticket SSE event bus, sequential audit log steps, CAS HITL resume in SQLite, safe failed-state rollback, and out-of-band mutation guard (`5 passed`; full offline suite `18 passed`)
 - Early live 10-scenario orchestrator eval (real Groq `openai/gpt-oss-120b` + Hybrid RAG, temp SQLite DB): **10/10 passed** — auto refund, HITL approve/reject, 5,000/5,001 threshold, expired windows, reschedule, both prompt-injection cases, missing order, double-refund guard
 - Task 6: FastAPI REST + SSE API and lifespan wiring — health, 6 scenario presets, async ticket creation (202), SSE live streaming + persisted audit-log replay with immediate terminal/paused close, ticket detail, oldest-first HITL queue, CAS decision (200/409), inspector snapshot, demo reset, and local Vite CORS (`4 passed`; full offline suite `22 passed`)
+- Task 7: React 19 + Vite 8 + TypeScript 7 + Tailwind v4 3-view UI under `frontend/` — dark teal command shell with live HITL queue badge and health indicator; Support Trace (6 scenario presets, order ID + message form, live named-SSE 5-stage pipeline with expandable I/O payloads, FinOps bar, citations, fraud gauge, resolution card); HITL Console (oldest-first queue, frozen order snapshot, triggered reasons, fraud breakdown, citations, reviewer note, Approve/Reject with 409/error handling and auto-refresh); Inspector (Orders, Tickets & States, Audit Logs, Outbox Notifications with formatted Email/SMS cards, two-step Reset Demo DB). Verified `pnpm exec tsc --noEmit` exit 0 and `pnpm build` exit 0 (`dist/` generated), plus Vite dev-server `/api` proxy smoke checking `/api/health` and seeded inspector snapshot (`10` orders, `2` prior tickets). Offline backend suite still `22 passed`.
 
 ## Modified Files & Architecture Notes
 - `backend/pyproject.toml`, `backend/app/config.py`: Python 3.12 project settings and env-driven configuration
@@ -29,6 +30,7 @@ Phase 2 (later): commercialization with extra features and polish.
 - `backend/app/agents/`: Groq FinOps LLM client and Supervisor / Policy / Fraud / Execution specialist agents
 - `backend/app/engine/events.py`, `backend/app/engine/orchestrator.py`: per-ticket SSE pub/sub bus and typed async DAG orchestrator with CAS HITL pause/resume
 - `backend/app/api/routes.py`, `backend/app/main.py`: CORS-enabled FastAPI REST + SSE routes, replayed trace streaming, HITL/inspector/reset endpoints, and lifespan wiring for SQLite seeding, Hybrid RAG, and orchestrator construction
+- `frontend/` (React/Vite/TypeScript/Tailwind v4, `pnpm`): app shell (`src/App.tsx`, `src/main.tsx`), API + named-SSE client (`src/api/client.ts`), typed Pydantic-mirror contracts (`src/types/aegis.ts`), shared UI components (`src/components/`: `StatusBadge`, `FinOpsBar`, `FraudGauge`, `CitationCard`, `AgentPipeline`), formatting helpers (`src/lib/format.ts`), and views (`src/views/`: `SupportTraceView`, `HitlConsoleView`, `InspectorView`); `/api` proxied to `127.0.0.1:8000` via `vite.config.ts`
 - `AGENTS.md`: skill router corrected to match `.agents/skills/`
 - `TECH_STACK.md`: full stack, constraints, and Phase 1 / Phase 2 goals recorded
 - `PROGRESS.md`: current state and next steps
@@ -39,9 +41,9 @@ Phase 2 (later): commercialization with extra features and polish.
 - Live deployment deferred until the local build is complete (future options: Hugging Face Spaces Docker free tier, or Oracle Cloud Always Free for persistent data)
 - Groq API key needed for live LLM calls; free tier limits (~30 RPM / 1k RPD) should be verified at deploy time
 - Bangla/Banglish customer message support is unspecified; corpus and embedding model are English-centric
+- Automated browser/visual verification is not yet available locally (no Chromium/Playwright binary found); UI verified via TypeScript/build and Vite dev proxy smoke
 
 ## Next Immediate Steps
-- Review Task 6 output with user before Task 7 (3-view React + Vite + TypeScript + Tailwind UI)
-- Run full 10-scenario live-LLM adversarial eval suite through orchestrator (Task 8 formalization, or early orchestrator-level live pass)
-- Continue remaining tasks one step at a time with discussion between tasks
+- Review Task 7 output with user before Task 8 (live-LLM adversarial & end-to-end evaluation suite + README)
+- Task 8: add `backend/tests/eval_suite.py` (10-scenario `live_eval` pytest benchmark + CLI scorecard) and `README.md`
 - Plan free-tier live deployment after local completion
