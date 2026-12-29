@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-canvas: #f2f4ef;
+  --color-panel: #ffffff;
+  --color-line: #d4ddd7;
+  --color-line-strong: #b6c7bf;
+
+  --color-ink-50: #eef4f1;
+  --color-ink-100: #dfe9e5;
+  --color-ink-200: #c9d8d4;
+  --color-ink-300: #a5bbb6;
+  --color-ink-400: #7d9a94;
+  --color-ink-500: #5e8079;
+  --color-ink-600: #3e655f;
+  --color-ink-700: #2b4f4a;
+  --color-ink-800: #1b3733;
+  --color-ink-900: #112422;
+  --color-ink-950: #0b1a19;
+
+  --color-brand-50: #e8f4f2;
+  --color-brand-100: #c9e6e1;
+  --color-brand-200: #93cdc4;
+  --color-brand-500: #157f75;
+  --color-brand-600: #0d645c;
+  --color-brand-700: #0a4e48;
+  --color-brand-800: #0b3d39;
+  --color-brand-900: #0d302e;
+
+  --color-marigold-50: #fcf5e7;
+  --color-marigold-100: #f8e7c5;
+  --color-marigold-200: #efd093;
+  --color-marigold-500: #d3911c;
+  --color-marigold-600: #b2760d;
+  --color-marigold-700: #8c5a0a;
+
+  --color-accent-50: #fbf5e7;
+  --color-accent-100: #f5e3ba;
+  --color-accent-200: #ecc980;
+  --color-accent-500: #c98212;
+  --color-accent-600: #a9670a;
+  --color-accent-700: #82500c;
+
+  --color-ok-50: #e9f5ef;
+  --color-ok-100: #cde8da;
+  --color-ok-200: #a6d5be;
+  --color-ok-600: #277456;
+  --color-ok-700: #1d5e44;
+
+  --color-warn-50: #fbf3e2;
+  --color-warn-100: #f5e2b8;
+  --color-warn-200: #eacb86;
+  --color-warn-700: #89580a;
+  --color-warn-800: #69420b;
+
+  --color-danger-50: #fbecea;
+  --color-danger-100: #f4d0ca;
+  --color-danger-200: #e9aea4;
+  --color-danger-600: #b43f2d;
+  --color-danger-700: #933223;
+
+  --color-info-50: #eaf2f5;
+  --color-info-100: #cbdde5;
+  --color-info-200: #a4c3d0;
+  --color-info-700: #255c70;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-canvas);
+  }
+
+  body {
+    @apply min-w-[320px] bg-canvas font-sans text-ink-900 antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgb(17 36 34 / 0.045) 1px,
+      transparent 0
+    );
+    background-size: 24px 24px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-100);
+    color: var(--color-ink-900);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
