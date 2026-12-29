@@ -15,12 +15,12 @@ export function FinOpsBar({ telemetry }: FinOpsBarProps) {
   return (
     <dl
       aria-label="FinOps telemetry"
-      className="grid grid-cols-1 divide-y divide-line rounded-lg border border-line bg-panel sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+      className="grid grid-cols-1 divide-y divide-line border border-line bg-panel sm:grid-cols-3 sm:divide-x sm:divide-y-0"
     >
       {items.map((item) => (
-        <div key={item.label} className="px-4 py-3">
+        <div key={item.label} className="px-4 py-3.5 sm:px-5">
           <dt className="text-xs font-medium text-ink-500">{item.label}</dt>
-          <dd className="tabular mt-1 font-mono text-base font-medium text-ink-900">
+          <dd className="tabular mt-1.5 font-display text-[28px] leading-none font-semibold text-ink-900">
             {item.value}
           </dd>
         </div>

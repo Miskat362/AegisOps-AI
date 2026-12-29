@@ -11,6 +11,9 @@ importers:
       '@fontsource-variable/ibm-plex-sans':
         specifier: ^6.0.1
         version: 6.0.1
+      '@fontsource/barlow-condensed':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/ibm-plex-mono':
         specifier: ^6.0.1
         version: 6.0.1
@@ -50,6 +53,9 @@ packages:
 
   '@fontsource-variable/ibm-plex-sans@6.0.1':
     resolution: {integrity: sha512-1JKylNcfUTqACAuvHqRrbdDrBOzDWximB7Ja8hkjTccIbOTi71I98LIet5qVmV0UO7HZ7D3r+lc7Yyy+Wo0WCQ==}
+
+  '@fontsource/barlow-condensed@6.0.1':
+    resolution: {integrity: sha512-2eKw+wCV5bSfDEVaI2PRiNUD9Lyw3JaJgaINs9/wZ6QsEBUMx8If1WvwVH8SbFKqjVYEuuGNRnJiTsNQDeLAoA==}
 
   '@fontsource/ibm-plex-mono@6.0.1':
     resolution: {integrity: sha512-toZqdB27XPNgxVFgI9Tb+plJW+bYpppIKFObbFZCG31Vf5RC3e5xvRK1n7vxTTVGf3Z7qfHvFmTZ/GaawWpY5w==}
@@ -643,6 +649,8 @@ packages:
 snapshots:
 
   '@fontsource-variable/ibm-plex-sans@6.0.1': {}
+
+  '@fontsource/barlow-condensed@6.0.1': {}
 
   '@fontsource/ibm-plex-mono@6.0.1': {}
 

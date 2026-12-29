@@ -4,11 +4,11 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
   Loader2,
   PauseCircle,
   Send,
-  ShieldCheck,
   XCircle,
 } from 'lucide-react';
 import { api, connectTicketStream, getErrorMessage } from '../api/client';
@@ -389,106 +389,118 @@ export function SupportTraceView({
 
   return (
     <section>
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink-900 pb-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink-900">
+          <h1 className="font-display text-[42px] leading-[0.95] font-semibold tracking-tight text-ink-900 sm:text-5xl">
             Support trace
           </h1>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-500">
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-600">
             Submit a customer request and follow each policy, fraud, and
             guardrail decision live.
           </p>
         </div>
-        <p className="font-mono text-xs text-ink-400">
-          Hybrid RAG · deterministic guardrails · HITL
-        </p>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-12">
-        <div className="space-y-4 xl:col-span-4">
-          <section
-            aria-labelledby="scenario-heading"
-            className="rounded-lg border border-line bg-panel"
-          >
-            <div className="border-b border-line px-4 py-3">
-              <h2 id="scenario-heading" className="text-sm font-semibold text-ink-900">
+      <div className="grid gap-x-8 gap-y-7 xl:grid-cols-12">
+        <div className="space-y-7 xl:col-span-4">
+          <section aria-labelledby="scenario-heading">
+            <div className="mb-2.5 flex items-baseline justify-between gap-3">
+              <h2
+                id="scenario-heading"
+                className="font-display text-2xl leading-none font-semibold text-ink-900"
+              >
                 Scenario presets
               </h2>
-              <p className="mt-0.5 text-xs text-ink-500">
-                Pick a seeded order to prefill the request.
-              </p>
-            </div>
-            <div className="p-4">
-              {scenariosLoading ? (
-                <div
-                  role="status"
-                  aria-busy="true"
-                  aria-label="Loading scenario presets"
-                  className="grid grid-cols-1 gap-2 sm:grid-cols-2"
-                >
-                  {Array.from({ length: 6 }).map((_, index) => (
-                    <div
-                      key={index}
-                      className="h-16 animate-pulse rounded-md bg-ink-50"
-                    />
-                  ))}
-                </div>
-              ) : scenariosError ? (
-                <div
-                  role="alert"
-                  className="rounded-md border border-danger-200 bg-danger-50 p-3 text-sm text-danger-700"
-                >
-                  {scenariosError}
-                </div>
-              ) : (
-                <>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {scenarios.map((preset) => {
-                      const selected = selectedPresetId === preset.id;
-                      return (
-                        <button
-                          key={preset.id}
-                          type="button"
-                          onClick={() => applyPreset(preset)}
-                          aria-pressed={selected}
-                          className={`rounded-md border p-2.5 text-left transition-colors ${
-                            selected
-                              ? 'border-brand-500 bg-brand-50 text-brand-800'
-                              : 'border-line bg-panel text-ink-800 hover:border-line-strong hover:bg-ink-50'
-                          }`}
-                        >
-                          <span className="block font-mono text-[11px] font-medium opacity-70">
-                            {preset.order_id}
-                          </span>
-                          <span className="mt-0.5 block text-xs font-semibold leading-snug">
-                            {preset.title}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {selectedPreset && (
-                    <p className="mt-3 text-xs leading-relaxed text-ink-500">
-                      {selectedPreset.description}
-                    </p>
-                  )}
-                </>
+              {!scenariosLoading && !scenariosError && (
+                <span className="text-xs text-ink-500">
+                  {scenarios.length} seeded orders
+                </span>
               )}
             </div>
+
+            {scenariosLoading ? (
+              <div
+                role="status"
+                aria-busy="true"
+                aria-label="Loading scenario presets"
+                className="space-y-2 border border-line bg-panel p-3"
+              >
+                {Array.from({ length: 6 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="h-9 animate-pulse bg-ink-50"
+                  />
+                ))}
+              </div>
+            ) : scenariosError ? (
+              <div
+                role="alert"
+                className="rounded-sm border border-danger-200 bg-danger-50 p-3 text-sm text-danger-700"
+              >
+                {scenariosError}
+              </div>
+            ) : (
+              <div className="border border-line bg-panel">
+                <div className="divide-y divide-line">
+                  {scenarios.map((preset) => {
+                    const selected = selectedPresetId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => applyPreset(preset)}
+                        aria-pressed={selected}
+                        className={`flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors ${
+                          selected
+                            ? 'bg-brand-900'
+                            : 'hover:bg-ink-50'
+                        }`}
+                      >
+                        <span
+                          className={`w-[72px] shrink-0 font-mono text-xs font-medium ${
+                            selected ? 'text-marigold-200' : 'text-ink-500'
+                          }`}
+                        >
+                          {preset.order_id}
+                        </span>
+                        <span
+                          className={`min-w-0 flex-1 text-sm leading-snug font-semibold ${
+                            selected ? 'text-white' : 'text-ink-800'
+                          }`}
+                        >
+                          {preset.title}
+                        </span>
+                        {selected && (
+                          <Check
+                            className="h-4 w-4 shrink-0 text-marigold-200"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+                {selectedPreset && (
+                  <p className="border-t border-line px-3.5 py-3 text-sm leading-relaxed text-ink-600">
+                    {selectedPreset.description}
+                  </p>
+                )}
+              </div>
+            )}
           </section>
 
           <form
             onSubmit={(event) => void handleSubmit(event)}
             aria-label="Submit support ticket"
-            className="rounded-lg border border-line bg-panel p-4"
+            className="border-t-2 border-ink-900 pt-4"
           >
-            <h2 className="text-sm font-semibold text-ink-900">
+            <h2 className="font-display text-2xl leading-none font-semibold text-ink-900">
               New support request
             </h2>
-            <div className="mt-3">
+            <div className="mt-4">
               <label
                 htmlFor="ticket-order-id"
-                className="text-xs font-medium text-ink-600"
+                className="block text-xs font-semibold text-ink-700"
               >
                 Order ID
               </label>
@@ -503,14 +515,14 @@ export function SupportTraceView({
                 }}
                 placeholder="ORD-1001"
                 autoComplete="off"
-                className="mt-1.5 w-full rounded-md border border-line bg-panel px-3 py-2 font-mono text-sm text-ink-900 placeholder:text-ink-300 focus:border-brand-500"
+                className="mt-1.5 w-full rounded-sm border border-line-strong bg-panel px-3 py-2.5 font-mono text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-700 focus:outline-none"
               />
               <datalist id="order-id-options">
                 {ORDER_OPTIONS.map((option) => (
                   <option key={option} value={option} />
                 ))}
               </datalist>
-              <p className="mt-1 text-[11px] text-ink-400">
+              <p className="mt-1.5 text-xs text-ink-500">
                 Leave blank to test the missing-order path.
               </p>
             </div>
@@ -518,7 +530,7 @@ export function SupportTraceView({
             <div className="mt-4">
               <label
                 htmlFor="ticket-message"
-                className="text-xs font-medium text-ink-600"
+                className="block text-xs font-semibold text-ink-700"
               >
                 Customer message
               </label>
@@ -532,14 +544,14 @@ export function SupportTraceView({
                 rows={5}
                 required
                 placeholder="Describe the issue and mention the order ID."
-                className="mt-1.5 w-full resize-y rounded-md border border-line bg-panel px-3 py-2 text-sm leading-relaxed text-ink-900 placeholder:text-ink-300 focus:border-brand-500"
+                className="mt-1.5 w-full resize-y rounded-sm border border-line-strong bg-panel px-3 py-2.5 text-sm leading-relaxed text-ink-900 placeholder:text-ink-400 focus:border-brand-700 focus:outline-none"
               />
             </div>
 
             {submitError && (
               <div
                 role="alert"
-                className="mt-3 rounded-md border border-danger-200 bg-danger-50 px-3 py-2 text-xs leading-relaxed text-danger-700"
+                className="mt-3 rounded-sm border border-danger-200 bg-danger-50 px-3 py-2.5 text-sm leading-relaxed text-danger-700"
               >
                 {submitError}
               </div>
@@ -548,38 +560,36 @@ export function SupportTraceView({
             <button
               type="submit"
               disabled={isSubmitting || !message.trim()}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-800 disabled:opacity-60"
+              className="mt-4 inline-flex w-full items-center justify-between gap-2 rounded-sm bg-brand-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800 disabled:opacity-60"
             >
+              <span>{isSubmitting ? 'Starting trace…' : 'Run resolution trace'}</span>
               {isSubmitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
                 <Send className="h-4 w-4" aria-hidden="true" />
               )}
-              {isSubmitting ? 'Starting trace…' : 'Run resolution trace'}
             </button>
           </form>
         </div>
 
-        <div className="space-y-4 xl:col-span-8">
-          <section className="rounded-lg border border-line bg-panel">
-            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+        <div className="space-y-5 xl:col-span-8">
+          <section className="border border-line bg-panel">
+            <header className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink-900 px-4 py-3 sm:px-5">
               <div>
-                <h2 className="text-sm font-semibold text-ink-900">
+                <h2 className="font-display text-2xl leading-none font-semibold text-ink-900">
                   Decision pipeline
                 </h2>
-                <p className="mt-0.5 font-mono text-xs text-ink-500">
+                <p className="mt-1 font-mono text-xs text-ink-500">
                   {ticketId ? ticketId : 'No active ticket'}
                 </p>
               </div>
               {status && <StatusBadge status={status} />}
             </header>
-            <div className="p-4">
-              <AgentPipeline
-                key={ticketId ?? 'idle'}
-                stages={stages}
-                status={ticketId ? status : null}
-              />
-            </div>
+            <AgentPipeline
+              key={ticketId ?? 'idle'}
+              stages={stages}
+              status={ticketId ? status : null}
+            />
           </section>
 
           <FinOpsBar telemetry={telemetry} />
@@ -587,32 +597,48 @@ export function SupportTraceView({
           {streamWarning && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-md border border-warn-200 bg-warn-50 px-3.5 py-3 text-sm text-warn-700"
+              className="flex items-start gap-2.5 rounded-sm border border-warn-200 bg-warn-50 px-4 py-3 text-sm text-warn-700"
             >
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <AlertTriangle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
               <span>{streamWarning}</span>
             </div>
           )}
 
           {isSettled && status && (
             <section
-              className={`rounded-lg border p-4 ${resolutionTone(status)}`}
+              className={`rounded-sm border ${resolutionTone(status)}`}
               aria-labelledby="resolution-heading"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex min-w-0 items-start gap-2.5">
+              <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 sm:px-5">
+                <div className="flex min-w-0 items-start gap-3">
                   {status === 'PAUSED_FOR_APPROVAL' ? (
-                    <PauseCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-                  ) : status === 'RESOLVED_AUTO' || status === 'APPROVED_BY_HUMAN' ? (
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                    <PauseCircle
+                      className="mt-0.5 h-5 w-5 shrink-0"
+                      aria-hidden="true"
+                    />
+                  ) : status === 'RESOLVED_AUTO' ||
+                    status === 'APPROVED_BY_HUMAN' ? (
+                    <CheckCircle2
+                      className="mt-0.5 h-5 w-5 shrink-0"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <XCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                    <XCircle
+                      className="mt-0.5 h-5 w-5 shrink-0"
+                      aria-hidden="true"
+                    />
                   )}
                   <div className="min-w-0">
-                    <h2 id="resolution-heading" className="text-base font-semibold">
+                    <h2
+                      id="resolution-heading"
+                      className="font-display text-[26px] leading-none font-semibold"
+                    >
                       {resolutionTitle(status)}
                     </h2>
-                    <p className="mt-1 text-sm leading-relaxed">
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed">
                       {resolutionSummary ??
                         (status === 'PAUSED_FOR_APPROVAL'
                           ? 'Waiting for an operations manager to review this ticket.'
@@ -624,7 +650,7 @@ export function SupportTraceView({
                   <button
                     type="button"
                     onClick={onOpenHitl}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-warn-200 bg-panel px-3 py-2 text-xs font-semibold text-warn-700 transition-colors hover:bg-warn-50"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-warn-200 bg-panel px-3 py-2 text-sm font-semibold text-warn-700 transition-colors hover:bg-warn-50"
                   >
                     Review in HITL console
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -633,11 +659,9 @@ export function SupportTraceView({
               </div>
 
               {pausedReasons.length > 0 && (
-                <div className="mt-3 rounded-md border border-warn-200 bg-panel/70 px-3 py-2.5">
-                  <p className="text-xs font-semibold text-warn-800">
-                    Triggered reasons
-                  </p>
-                  <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-warn-800">
+                <div className="border-t border-current/20 px-4 py-3.5 sm:px-5">
+                  <p className="text-xs font-semibold">Triggered reasons</p>
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-sm leading-relaxed">
                     {pausedReasons.map((reason) => (
                       <li key={reason}>{reason}</li>
                     ))}
@@ -645,34 +669,34 @@ export function SupportTraceView({
                 </div>
               )}
 
-              <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-current/15 pt-3 text-xs sm:grid-cols-4">
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-current/20 px-4 py-4 sm:grid-cols-4 sm:px-5">
                 <div>
-                  <dt className="opacity-70">Ticket</dt>
-                  <dd className="mt-0.5 font-mono font-medium">
+                  <dt className="text-xs font-medium">Ticket</dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold">
                     {detail?.ticket_id ?? ticketId ?? '—'}
                   </dd>
                 </div>
                 <div>
-                  <dt className="opacity-70">Order</dt>
-                  <dd className="mt-0.5 font-mono font-medium">
+                  <dt className="text-xs font-medium">Order</dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold">
                     {orderSnapshot?.order_id ?? detail?.order_id ?? '—'}
                   </dd>
                 </div>
                 <div>
-                  <dt className="opacity-70">Order amount</dt>
-                  <dd className="mt-0.5 font-mono font-medium">
+                  <dt className="text-xs font-medium">Order amount</dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold">
                     {formatBdt(orderSnapshot?.amount_bdt)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="opacity-70">Notifications</dt>
-                  <dd className="mt-0.5 font-mono font-medium">
+                  <dt className="text-xs font-medium">Notifications</dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold">
                     {notifications.length}
                     {execution ? (
-                      <span className="ml-1.5 font-sans font-normal opacity-75">
+                      <span className="ml-2 font-sans text-xs font-normal">
                         {execution.db_mutation_applied
-                          ? '· order updated'
-                          : '· no mutation'}
+                          ? 'order updated'
+                          : 'no mutation'}
                       </span>
                     ) : null}
                   </dd>
@@ -680,73 +704,77 @@ export function SupportTraceView({
               </dl>
 
               {execution?.customer_reply && (
-                <blockquote className="mt-3 border-l-2 border-current/25 pl-3 text-sm leading-relaxed opacity-90">
-                  {execution.customer_reply}
-                </blockquote>
+                <div className="border-t border-current/20 px-4 py-4 sm:px-5">
+                  <p className="text-xs font-semibold">Customer reply</p>
+                  <blockquote className="mt-1.5 max-w-3xl text-sm leading-relaxed">
+                    {execution.customer_reply}
+                  </blockquote>
+                </div>
               )}
             </section>
           )}
 
-          <div className="grid gap-4 lg:grid-cols-12">
+          <div className="grid gap-x-8 gap-y-7 lg:grid-cols-12">
             <section
               aria-labelledby="citations-heading"
-              className="rounded-lg border border-line bg-panel lg:col-span-7"
+              className="border-t-2 border-ink-900 pt-4 lg:col-span-7"
             >
-              <header className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+              <header className="mb-4 flex items-baseline justify-between gap-2">
                 <h2
                   id="citations-heading"
-                  className="text-sm font-semibold text-ink-900"
+                  className="font-display text-2xl leading-none font-semibold text-ink-900"
                 >
                   Policy citations
                 </h2>
                 {citations.length > 0 && (
-                  <span className="rounded-full bg-ink-50 px-2 py-0.5 font-mono text-[11px] font-medium text-ink-600">
+                  <span className="text-xs text-ink-500">
                     {citations.length} retrieved
                   </span>
                 )}
               </header>
-              <div className="space-y-3 p-4">
-                {citations.length > 0 ? (
-                  citations.map((citation) => (
-                    <CitationCard
+              {citations.length > 0 ? (
+                <div className="divide-y divide-line">
+                  {citations.map((citation) => (
+                    <div
                       key={citation.policy_code}
-                      citation={citation}
-                    />
-                  ))
-                ) : (
-                  <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-line px-4 py-10 text-center">
-                    <BookOpen
-                      className="h-7 w-7 text-ink-300"
-                      aria-hidden="true"
-                    />
-                    <p className="mt-2 text-sm font-medium text-ink-700">
+                      className="py-4 first:pt-0 last:pb-0"
+                    >
+                      <CitationCard citation={citation} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex items-start gap-2.5">
+                  <BookOpen
+                    className="mt-0.5 h-4 w-4 shrink-0 text-ink-400"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold text-ink-700">
                       No policy citations yet
                     </p>
-                    <p className="mt-1 max-w-sm text-xs leading-relaxed text-ink-500">
-                      Hybrid RAG will return the top SOP chunks with dense,
-                      sparse, and RRF ranks after the Policy stage.
+                    <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-500">
+                      Hybrid RAG returns the top SOP chunks with dense, sparse,
+                      and RRF ranks after the Policy stage.
                     </p>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </section>
 
             <section
               aria-labelledby="fraud-heading"
-              className="rounded-lg border border-line bg-panel lg:col-span-5"
+              className="border-t-2 border-ink-900 pt-4 lg:col-span-5"
             >
-              <header className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
-                <h2 id="fraud-heading" className="text-sm font-semibold text-ink-900">
+              <header className="mb-4 flex items-baseline justify-between gap-2">
+                <h2
+                  id="fraud-heading"
+                  className="font-display text-2xl leading-none font-semibold text-ink-900"
+                >
                   Fraud audit
                 </h2>
-                <ShieldCheck
-                  className="h-4 w-4 text-ink-300"
-                  aria-hidden="true"
-                />
               </header>
-              <div className="p-4">
-                <FraudGauge fraud={fraud} />
-              </div>
+              <FraudGauge fraud={fraud} />
             </section>
           </div>
         </div>
