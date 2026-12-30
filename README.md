@@ -28,7 +28,6 @@ The LLM classifies intent, reasons over retrieved SOP excerpts, and drafts custo
 - [Project structure](#project-structure)
 - [Design principles](#design-principles)
 - [Known limitations](#known-limitations)
-- [Documentation](#documentation)
 
 ## Screenshots
 
@@ -273,11 +272,8 @@ AegisOps-AI/
 │       ├── api/             REST + named-SSE client
 │       └── types/           Typed API contracts
 ├── docs/
-│   ├── screenshots/         README screenshots
-│   └── superpowers/         Design spec and implementation plan
-├── README.md
-├── TECH_STACK.md
-└── PROGRESS.md
+│   └── screenshots/         README screenshots
+└── README.md
 ```
 
 ## Design principles
@@ -294,10 +290,3 @@ AegisOps-AI/
 - SOP corpus and embedding model are English-centric; Bangla/Banglish customer-message support is not implemented.
 - Live LLM calls require network access and a working Groq key; the first FastEmbed run needs one-time model download network access.
 - Free-tier Groq rate limits make full live evaluation slow after quota exhaustion; the default model is `openai/gpt-oss-120b`.
-
-## Documentation
-
-- [Design spec](docs/superpowers/specs/2026-11-28-aegisops-ai-design.md)
-- [Implementation plan](docs/superpowers/plans/2026-11-28-aegisops-ai-plan.md)
-- [Progress log](PROGRESS.md)
-- [Tech stack](TECH_STACK.md)

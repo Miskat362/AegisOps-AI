@@ -16,5 +16,12 @@ backend/data/qdrant_db/
 node_modules/
 dist/
 
+# Local planning / agent docs
+.agents/
+AGENTS.md
+PROGRESS.md
+TECH_STACK.md
+docs/superpowers/
+
 # OS / editors
 .DS_Store
